@@ -98,7 +98,9 @@ class TimestampRepository
             // 存在する打刻データを日付をキーにして格納
             foreach ($user->timestamps as $timestamp) {
                 $dailyTimestampByUsers[$userId]['daily_timestamp'][$timestamp->date][$timestamp->type] = [
+                    'id' => $timestamp->id,
                     'time' => $timestamp->time,
+                    'approved' => $timestamp->approved,
                     'work_place_id' => $timestamp->work_place_id,
                     // Eager Loadしたのでfindは不要
                     'work_place_name' => $timestamp->workPlace ? $timestamp->workPlace->name : '削除済みの勤務場所',

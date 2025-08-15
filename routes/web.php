@@ -5,6 +5,7 @@ use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\WorkPlaceController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\TimestampController;
+use App\Http\Controllers\ApprovalController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\GroupController;
 
@@ -76,8 +77,16 @@ Route::group(['middleware' => 'auth'],function(){
     Route::controller(TimestampController::class)->prefix('timestamp')->group(function () {
         Route::get('/create', 'create')->name('timestamp.create');
         Route::post('/store', 'store')->name('timestamp.store');
+        Route::get('/edit/{timestamp}', 'edit')->name('timestamp.edit');
+        Route::patch('/update/{timestamp}', 'update')->name('timestamp.update');
         Route::get('/users_daily_timestamps/{period}', 'getDailyTimestampByUsers')->name('timestamp.users_daily_timestamps');
         Route::get('/users_daily_attendances/{period}', 'getDailyAttendanceTotallingByUsers')->name('timestamp.users_daily_attendance_totalling');
+    });
+
+    Route::controller(ApprovalController::class)->prefix('approvals')->group(function () {
+        Route::get('', 'index')->name('approvals.index');
+        Route::get('/{user}', 'show')->name('approvals.show');
+        Route::patch('/{user}', 'update')->name('approvals.update');
     });
 });
 require __DIR__.'/auth.php';

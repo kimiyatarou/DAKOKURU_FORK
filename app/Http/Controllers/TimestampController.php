@@ -188,4 +188,27 @@ class TimestampController extends Controller
             'currentPage' => 'users_daily_attendance_totalling'
         ]);
     }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  \App\Models\Timestamp  $timestamp
+     * @return \Illuminate\Http\Response
+     */
+    public function edit(Timestamp $timestamp)
+    {
+        // TODO: 打刻修正機能は未実装
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  \App\Models\Timestamp  $timestamp
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, Timestamp $timestamp)
+    {
+        // TODO: 打刻修正機能は未実装
+    }
 }

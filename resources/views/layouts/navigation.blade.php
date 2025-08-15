@@ -16,6 +16,11 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('dashboard') }}
                     </x-nav-link>
+                    @can('viewAny', App\Models\User::class)
+                        <x-nav-link :href="route('approvals.index')" :active="request()->routeIs('approvals.*')">
+                            {{ __('打刻承認') }}
+                        </x-nav-link>
+                    @endcan
                 </div> -->
 
                 <!-- TODO: 開発中に効率をあげるため導線を仮設置 -->
@@ -23,6 +28,11 @@
                     <x-nav-link :href="route('timestamp.create')" :active="request()->routeIs('timestamp.create')">
                         {{ __('打刻トップ') }}
                     </x-nav-link>
+                    @can('viewAny', App\Models\User::class)
+                        <x-nav-link :href="route('approvals.index')" :active="request()->routeIs('approvals.*')">
+                            {{ __('打刻承認') }}
+                        </x-nav-link>
+                    @endcan
                 </div>
                 <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
                     <x-nav-link :href="route('user.index')" :active="request()->routeIs('user.index')">
@@ -104,6 +114,11 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+            @can('viewAny', App\Models\User::class)
+                <x-responsive-nav-link :href="route('approvals.index')" :active="request()->routeIs('approvals.*')">
+                    {{ __('打刻承認') }}
+                </x-responsive-nav-link>
+            @endcan
         </div>
 
         <!-- Responsive Settings Options -->

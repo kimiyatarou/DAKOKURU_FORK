@@ -37,9 +37,9 @@
 
                     @foreach ($dailyTimestamp as $type => $oneDayTimestamp)
                         @if ($type === 1)
-                            <p>出：{{ $oneDayTimestamp['time'] }}</p>
+                            <p>出：{{ $oneDayTimestamp['time'] }} <a href="{{ route('timestamp.edit', ['timestamp' => $oneDayTimestamp['id']]) }}">編集</a></p>
                         @elseif ($type === 4)
-                            <p>退：{{ $oneDayTimestamp['time'] }}</p>
+                            <p>退：{{ $oneDayTimestamp['time'] }} <a href="{{ route('timestamp.edit', ['timestamp' => $oneDayTimestamp['id']]) }}">編集</a></p>
                         @endif
                     @endforeach
                     </td>
