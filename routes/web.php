@@ -48,10 +48,10 @@ Route::group(['middleware' => 'auth'],function(){
         Route::get('/index', 'index')->name('user.index');
         Route::get('/create', 'create')->name('user.create');
         Route::post('/store', 'store')->name('user.store');
-        Route::get('/show/{department}', 'show')->name('user.show');
-        Route::get('/edit/{department}', 'edit')->name('user.edit');
-        Route::patch('/update/{department}', 'update')->name('user.update');
-        Route::delete('/destroy/{department}', 'destroy')->name('user.destroy');
+        Route::get('/show/{user}', 'show')->name('user.show');
+        Route::get('/edit/{user}', 'edit')->name('user.edit');
+        Route::patch('/update/{user}', 'update')->name('user.update');
+        Route::delete('/destroy/{user}', 'destroy')->name('user.destroy');
     });
 
     Route::controller(UserController::class)->prefix('work_places')->group(function () {
