@@ -5,6 +5,7 @@ use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\WorkPlaceController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\TimestampController;
+use App\Http\Controllers\EmploymentStatusController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\GroupController;
 
@@ -78,6 +79,16 @@ Route::group(['middleware' => 'auth'],function(){
         Route::post('/store', 'store')->name('timestamp.store');
         Route::get('/users_daily_timestamps/{period}', 'getDailyTimestampByUsers')->name('timestamp.users_daily_timestamps');
         Route::get('/users_daily_attendances/{period}', 'getDailyAttendanceTotallingByUsers')->name('timestamp.users_daily_attendance_totalling');
+    });
+
+    Route::controller(EmploymentStatusController::class)->prefix('employment_status')->group(function () {
+        Route::get('/index', 'index')->name('employment_status.index');
+        Route::get('/create', 'create')->name('employment_status.create');
+        Route::post('/store', 'store')->name('employment_status.store');
+        Route::get('/show/{employmentStatus}', 'show')->name('employment_status.show');
+        Route::get('/edit/{employmentStatus}', 'edit')->name('employment_status.edit');
+        Route::patch('/update/{employmentStatus}', 'update')->name('employment_status.update');
+        Route::delete('/destroy/{employmentStatus}', 'destroy')->name('employment_status.destroy');
     });
 });
 require __DIR__.'/auth.php';

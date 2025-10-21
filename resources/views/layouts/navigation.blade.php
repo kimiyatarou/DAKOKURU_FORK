@@ -44,6 +44,11 @@
                         {{ __('【管理】勤務場所一覧') }}
                     </x-nav-link>
                 </div>
+                <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
+                    <x-nav-link :href="route('employment_status.index')" :active="request()->routeIs('employment_status.index')">
+                        {{ __('【管理】雇用状態一覧') }}
+                    </x-nav-link>
+                </div>
             </div>
 
             <!-- Settings Dropdown -->
